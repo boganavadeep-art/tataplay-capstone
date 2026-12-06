@@ -255,7 +255,15 @@ The result blocks below are filled from real runs by `python update_readme.py`.
 Retries happen only on 429 (at most 3, waiting 0.05 x 2^n seconds). 400, 401 and 404 raise an error at once.
 
 <!-- D1 START -->
-Not run yet.
+```text
+Demo 1 (no header)      -> 401: missing or wrong Authorization header
+Demo 2 (wrong URL)      -> 404: wrong URL
+Demo 3 (max_tokens=3)   -> finish_reason: length | reply: I am
+Demo 4 (memory test)    -> without history: I do not know your name.
+                        -> with history   : Your name is Navadeep.
+The model has no memory of its own. We must send old messages again.
+Demo 5 (30 calls)       -> successful 30, rate limited 3, total calls 33
+```
 <!-- D1 END -->
 
 ### Task 2: prompts and classifier
@@ -264,7 +272,18 @@ Three prompts: weak, strong zero-shot (one role, the task, exactly four labels, 
 (strong prompt plus 13 examples).
 
 <!-- D2 START -->
-Not run yet.
+```text
+Readable tickets: 146
+weak      : valid labels 0 of 146, correct n/a, rate limits recovered 18
+zero_shot : valid labels 146 of 146, correct 123 (84.25%), rate limits recovered 18
+few_shot  : valid labels 146 of 146, correct 142 (97.26%), rate limits recovered 18
+
+Tickets still wrong with few-shot:
+T0041: true=plan_change, predicted=billing | Subscriber ID TP01253. My last recharge went through fine, now I want to move to the Premium plan.
+T0094: true=cancellation, predicted=signal | I want to cancel my subscription because the picture keeps freezing.
+T0110: true=signal, predicted=cancellation | Subscriber ID TP00447. I do not want to cancel, but there is no signal since last night.
+T0136: true=signal, predicted=cancellation | Subscriber ID TP02248. I do not want to cancel, but there is no signal since last night. Please help.
+```
 <!-- D2 END -->
 
 Fix for tickets with two intents: tell the model to pick the action the customer is asking for now and to ignore topics
@@ -279,7 +298,19 @@ For simple single-intent tickets it adds tokens and time with little gain.
 `VALIDATION ERROR:` message, then marked `manual_review`.
 
 <!-- D3 START -->
-Not run yet.
+```text
+Input 1: VALID, urgency became 3
+Input 2: FAILED, field=urgency, error type=less_than_equal
+Input 3: FAILED, field=category, error type=literal_error
+
+Tickets processed: 150
+Valid first time: 118
+Valid after one retry: 28
+Valid after two retries: 0
+manual_review: 4
+First-attempt failures: 32
+Rate limits recovered: 23
+```
 <!-- D3 END -->
 
 ### Task 4: policy assistant
@@ -289,7 +320,27 @@ Below the threshold the fixed fallback sentence is returned without calling the 
 the lowest answerable and highest unanswerable top-1 similarity. It is chosen on the same 16 questions, so it is optimistic.
 
 <!-- D4 START -->
-Not run yet.
+```text
+Embedding model: all-MiniLM-L6-v2
+Chunks (size 400, overlap 60): 13
+Correct file in top 3: 12 of 12
+Fact present in top 3: 12 of 12
+Answerable top-1 similarity: 0.334 to 0.637
+Unanswerable top-1 similarity: 0.069, -0.047, 0.295, 0.304
+Threshold: 0.319 (gap between groups 0.030)
+Keyword baseline, correct file in top 3: 11 of 12
+Grounded answers containing the fact: 12 of 12
+Unanswerable questions given the fallback: 4 of 4
+
+Grounded vs ungrounded for: Is international roaming available on the mobile app?
+Grounded  : I don't have enough information to answer that.
+Ungrounded: As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.
+
+Size | overlap | chunks | file in top 3 | fact in top 3
+ 400 |      60 |     13 |            12 | 12
+ 200 |      30 |     25 |            12 | 11
+Conclusion: size 400 keeps the needed fact in the top 3 more often, so we keep 400.
+```
 <!-- D4 END -->
 
 ### Task 5: retention briefs
@@ -300,7 +351,26 @@ get a free add-on pack for 2 months; Medium and Low get no offer. Retrieval of t
 retention offers policy, because the brief must follow that file.
 
 <!-- D5 START -->
-Not run yet.
+```text
+subscriber | probability | band | tenure | failed | policy source
+TP00798 | 0.818 | High | 13 | 3 | retention_offers_policy.txt
+TP02346 | 0.727 | High | 52 | 4 | retention_offers_policy.txt
+TP02228 | 0.583 | High | 22 | 1 | retention_offers_policy.txt
+TP00923 | 0.532 | High | 46 | 1 | retention_offers_policy.txt
+TP00986 | 0.705 | High | 0 | 0 | retention_offers_policy.txt
+TP00453 | 0.576 | High | 6 | 1 | retention_offers_policy.txt
+TP00061 | 0.689 | High | 0 | 0 | retention_offers_policy.txt
+TP01620 | 0.653 | High | 5 | 1 | retention_offers_policy.txt
+TP00188 | 0.657 | High | 38 | 3 | retention_offers_policy.txt
+TP02317 | 0.443 | High | 34 | 2 | retention_offers_policy.txt
+TP01548 | 0.366 | Medium | 34 | 2 | retention_offers_policy.txt
+TP01015 | 0.402 | High | 16 | 2 | retention_offers_policy.txt
+TP00834 | 0.651 | High | 10 | 2 | retention_offers_policy.txt
+TP02113 | 0.745 | High | 50 | 3 | retention_offers_policy.txt
+TP00447 | 0.443 | High | 1 | 0 | retention_offers_policy.txt
+
+Briefs validated: 15 of 15; all consistency checks passed
+```
 <!-- D5 END -->
 
 ## Limitations and Next Steps
