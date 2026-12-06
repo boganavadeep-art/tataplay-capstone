@@ -1,0 +1,11 @@
+Input 1: VALID, urgency became 3
+Input 2: FAILED, field=urgency, error type=less_than_equal
+Input 3: FAILED, field=category, error type=literal_error
+
+Tickets processed: 150
+Valid first time: 118
+Valid after one retry: 28
+Valid after two retries: 0
+manual_review: 4
+First-attempt failures: 32
+Rate limits recovered: 23

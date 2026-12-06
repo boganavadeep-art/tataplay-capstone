@@ -1,0 +1,7 @@
+Demo 1 (no header)      -> 401: missing or wrong Authorization header
+Demo 2 (wrong URL)      -> 404: wrong URL
+Demo 3 (max_tokens=3)   -> finish_reason: length | reply: I am
+Demo 4 (memory test)    -> without history: I do not know your name.
+                        -> with history   : Your name is Navadeep.
+The model has no memory of its own. We must send old messages again.
+Demo 5 (30 calls)       -> successful 30, rate limited 3, total calls 33

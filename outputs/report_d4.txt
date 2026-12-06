@@ -1,0 +1,19 @@
+Embedding model: all-MiniLM-L6-v2
+Chunks (size 400, overlap 60): 13
+Correct file in top 3: 12 of 12
+Fact present in top 3: 12 of 12
+Answerable top-1 similarity: 0.334 to 0.637
+Unanswerable top-1 similarity: 0.069, -0.047, 0.295, 0.304
+Threshold: 0.319 (gap between groups 0.030)
+Keyword baseline, correct file in top 3: 11 of 12
+Grounded answers containing the fact: 12 of 12
+Unanswerable questions given the fallback: 4 of 4
+
+Grounded vs ungrounded for: Is international roaming available on the mobile app?
+Grounded  : I don't have enough information to answer that.
+Ungrounded: As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.
+
+Size | overlap | chunks | file in top 3 | fact in top 3
+ 400 |      60 |     13 |            12 | 12
+ 200 |      30 |     25 |            12 | 11
+Conclusion: size 400 keeps the needed fact in the top 3 more often, so we keep 400.

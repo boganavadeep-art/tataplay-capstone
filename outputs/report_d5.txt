@@ -1,0 +1,18 @@
+subscriber | probability | band | tenure | failed | policy source
+TP00798 | 0.818 | High | 13 | 3 | retention_offers_policy.txt
+TP02346 | 0.727 | High | 52 | 4 | retention_offers_policy.txt
+TP02228 | 0.583 | High | 22 | 1 | retention_offers_policy.txt
+TP00923 | 0.532 | High | 46 | 1 | retention_offers_policy.txt
+TP00986 | 0.705 | High | 0 | 0 | retention_offers_policy.txt
+TP00453 | 0.576 | High | 6 | 1 | retention_offers_policy.txt
+TP00061 | 0.689 | High | 0 | 0 | retention_offers_policy.txt
+TP01620 | 0.653 | High | 5 | 1 | retention_offers_policy.txt
+TP00188 | 0.657 | High | 38 | 3 | retention_offers_policy.txt
+TP02317 | 0.443 | High | 34 | 2 | retention_offers_policy.txt
+TP01548 | 0.366 | Medium | 34 | 2 | retention_offers_policy.txt
+TP01015 | 0.402 | High | 16 | 2 | retention_offers_policy.txt
+TP00834 | 0.651 | High | 10 | 2 | retention_offers_policy.txt
+TP02113 | 0.745 | High | 50 | 3 | retention_offers_policy.txt
+TP00447 | 0.443 | High | 1 | 0 | retention_offers_policy.txt
+
+Briefs validated: 15 of 15; all consistency checks passed
